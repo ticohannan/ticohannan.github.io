@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tico Hannan</title>
-<meta name="description" content="Tico Hannan — engineering, robotics and controls projects: browser ports of Wolfram robotics demonstrations, a basketball impact simulator, and ROT3U robot-arm firmware.">
+<meta name="description" content="Tico Hannan — engineering, robotics and controls projects: browser ports of Wolfram robotics demonstrations, an open screw-jack structural analysis, a basketball impact simulator, and ROT3U robot-arm firmware.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -147,7 +147,7 @@ footer { margin: 64px 0 40px; padding-top: 18px; border-top: 1px solid var(--rul
     <div>
       <div class="coord">x = 0, y = 0 · home pose</div>
       <h1>Tico Hannan</h1>
-      <p class="lede">I build engineering, robotics and controls projects alongside my academic work: interactive simulations, robot-arm firmware, and browser versions of classic robotics demonstrations. Most of it is open source and documented well enough for someone else to pick up.</p>
+      <p class="lede">I build engineering, robotics and controls projects alongside my academic work: interactive simulations, structural analysis, robot-arm firmware, and browser versions of classic robotics demonstrations. Most of it is open source and documented well enough for someone else to pick up.</p>
       <nav class="links" aria-label="Profiles">
         <a class="btn primary" href="https://github.com/ticohannan">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -210,6 +210,24 @@ footer { margin: 64px 0 40px; padding-top: 18px; border-top: 1px solid var(--rul
           <div class="actions">
             <a href="https://ticohannan.github.io/mathematica-web-ports/">Open the demos</a>
             <a href="https://github.com/ticohannan/mathematica-web-ports">Source</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry">
+        <figure><img src="assets/screw-jack-c1a.png" alt="CAD render of the C1A screw jack under a timber beam, outside view and half section" loading="lazy"></figure>
+        <div>
+          <h3><a href="https://ticohannan.github.io/open-screw-jack/">Open Screw Jack</a></h3>
+          <p class="meta">Python · CadQuery · OpenSeesPy · Gmsh + CalculiX</p>
+          <p>An open analysis of shop-built screw jacks for leveling pier-and-beam houses, scripted end to end in Python. Twenty-two designs are checked with closed-form formulas, nonlinear stability sweeps and solid finite elements, then applied to a worked example: a 24 ft wide house from 1920 on cinderblock piers. Each recommended build has drawings, a cut list, a weld schedule, build steps and a cost.</p>
+          <div class="facts">
+            <span class="fact"><b>22</b> designs rated</span>
+            <span class="fact">C1A: <b>9.2 kip</b> braced, about <b>$56</b> each</span>
+            <span class="fact"><b>≈13,000</b> stock-size combinations searched</span>
+          </div>
+          <div class="actions">
+            <a href="https://ticohannan.github.io/open-screw-jack/">Read the analysis</a>
+            <a href="https://github.com/ticohannan/open-screw-jack">Source</a>
           </div>
         </div>
       </article>
