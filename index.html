@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tico Hannan</title>
-<meta name="description" content="Tico Hannan — engineering, robotics and controls projects: browser ports of Wolfram robotics demonstrations, an open screw-jack structural analysis, a basketball impact simulator, and ROT3U robot-arm firmware.">
+<meta name="description" content="Tico Hannan — engineering, robotics and controls projects: browser ports of Wolfram robotics demonstrations, an open screw-jack structural analysis, a basketball impact simulator, a checkers-playing robot arm, and sensor and test tools.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -107,6 +107,20 @@ h2 { font: 700 1.8rem/1.15 var(--display); margin: 0 0 20px; letter-spacing: -0.
 .fact b { color: var(--ink); font-weight: 500; }
 .entry .actions { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.92rem; font-weight: 500; }
 
+/* ---------- more projects ---------- */
+.subhead { font: 700 1.25rem/1.2 var(--display); margin: 40px 0 16px; }
+.minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.mini { display: flex; flex-direction: column; gap: 6px; min-width: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: 12px; }
+.mini .pic { display: block; aspect-ratio: 16 / 10; max-width: 100%; background: #fbfbfa; border: 1px solid var(--rule); border-radius: 2px; overflow: hidden; margin-bottom: 4px; }
+.mini .pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.mini .kind { margin: 0; font: 500 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.mini .state { text-transform: none; letter-spacing: 0; font-size: 0.72rem; color: var(--mark); border: 1px solid currentColor; border-radius: 99px; padding: 0 7px; }
+.mini h4 { margin: 0; font: 700 1.05rem/1.25 var(--display); }
+.mini h4 a { color: var(--ink); text-decoration: none; }
+.mini h4 a:hover { color: var(--accent); }
+.mini p { margin: 0; font-size: 0.9rem; }
+.mini .links { margin-top: auto; padding-top: 6px; display: flex; gap: 14px; font-weight: 500; }
+
 /* ---------- videos ---------- */
 .videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .video { text-decoration: none; color: var(--ink); display: grid; gap: 8px; }
@@ -133,6 +147,7 @@ footer { margin: 64px 0 40px; padding-top: 18px; border-top: 1px solid var(--rul
   .arm { justify-self: start; max-width: 200px; }
   .entry { grid-template-columns: 1fr; }
   .videos { grid-template-columns: 1fr; }
+  .minis { grid-template-columns: 1fr; }
   .interests { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -251,20 +266,74 @@ footer { margin: 64px 0 40px; padding-top: 18px; border-top: 1px solid var(--rul
       </article>
 
       <article class="entry">
-        <figure><img src="https://i.ytimg.com/vi/dX6KfBFptDo/hqdefault.jpg" alt="ROT3U robot arm Sir Pinch-a-lot stacking blocks on graph paper" loading="lazy"></figure>
+        <figure><img src="assets/checkers-arm-pick.png" alt="Simulated ROT3U arm reaching a square on the AprilTag checkers mat, in 3D" loading="lazy"></figure>
         <div>
-          <h3><a href="https://github.com/ticohannan/rot3u-robots">ROT3U Robot-Arm Firmware</a></h3>
-          <p class="meta">Arduino C++ · Python · GitHub Actions</p>
-          <p>Firmware and PC tools for calibrating and driving low-cost 6-servo desktop arms, written for a robotics course (ECE 6311) and built to be reused. A joint-mapping sketch measures each servo's range, pulse-to-angle curve and backlash; an inverse-kinematics sketch lists every solution for a target pose and picks and stacks blocks on a graph-paper grid.</p>
+          <h3><a href="https://github.com/ticohannan/rot3u-finalproject">Checkers-Playing Robot Arm</a></h3>
+          <p class="meta">Arduino C++ · Python · OpenCV / AprilTags · printed parts</p>
+          <p>ECE 6311 final project. Sir Pinch-a-lot, a 6-servo ROT3U desktop arm with a camera on its gripper, finds a checkers board printed with 72 AprilTags, reads the position, and moves pieces with a small electromagnet hung from the gripper. Tico built the arm, motion, camera, magnet pick-up, printed parts and game logic; Justin wrote the solver, Omar the board reader, and Tyrece the board-to-robot coordinates.</p>
           <div class="facts">
-            <span class="fact">Arduino Mega 2560 + PCA9685</span>
-            <span class="fact">PC simulation test suite on every push</span>
+            <span class="fact">board found to <b>7 mm</b> rms from the gripper camera</span>
+            <span class="fact">first magnet moves on the arm</span>
+            <span class="fact">game logic: <b>57</b> tests</span>
           </div>
           <div class="actions">
-            <a href="https://github.com/ticohannan/rot3u-robots">Source</a>
-            <a href="https://www.youtube.com/watch?v=dX6KfBFptDo">Watch it run</a>
+            <a href="https://github.com/ticohannan/rot3u-finalproject">Source</a>
+            <a href="https://www.youtube.com/watch?v=dX6KfBFptDo">Watch the arm</a>
           </div>
         </div>
+      </article>
+
+    </div>
+
+    <h3 class="subhead" id="more-h">More projects</h3>
+    <div class="minis" aria-labelledby="more-h">
+
+      <article class="mini">
+        <a class="pic" href="https://ticohannan.github.io/open-servo-shaker/viewer/"><img src="assets/servo-shaker.png" alt="Printed stand, servo and arm of the servo shaker, assembled and exploded" loading="lazy"></a>
+        <p class="kind">Calibration <span class="state">design stage</span></p>
+        <h4><a href="https://github.com/ticohannan/open-servo-shaker">Open Servo Shaker</a></h4>
+        <p>A hobby servo swings an arm as a sine from 0.1 to about 10 Hz, so an accelerometer, gyroscope or camera on it can be checked for scale, sign, axes and timing without a shaker table.</p>
+        <p class="links"><a href="https://ticohannan.github.io/open-servo-shaker/viewer/">3D view</a> <a href="https://github.com/ticohannan/open-servo-shaker">Source</a></p>
+      </article>
+
+      <article class="mini">
+        <a class="pic" href="https://github.com/ticohannan/helix-sense"><img src="assets/helix-tolerance.png" alt="Bar chart of displacement error by build tolerance, before and after a one-point tare" loading="lazy"></a>
+        <p class="kind">Sensors <span class="state">modeling</span></p>
+        <h4><a href="https://github.com/ticohannan/helix-sense">Helix Sense</a></h4>
+        <p>Cheap displacement sensors from a stretched coil of wire: the coil's inductance tunes an LC tank, and its resonant frequency tracks the stretch. Tools cover tolerances, calibration, uneven stretch and nearby metal.</p>
+        <p class="links"><a href="https://github.com/ticohannan/helix-sense">Source</a></p>
+      </article>
+
+      <article class="mini">
+        <a class="pic" href="https://github.com/ticohannan/shipboard-compute-vibration"><img src="assets/shipboard-nodes.png" alt="Connection diagram: Raspberry Pi 5 and two Teensy 4.1 loggers with their sensors on an RS485 bus" loading="lazy"></a>
+        <p class="kind">Vibration and data logging</p>
+        <h4><a href="https://github.com/ticohannan/shipboard-compute-vibration">Shipboard Compute Vibration</a></h4>
+        <p>Two Teensy 4.1 logger nodes record vessel motion and machinery vibration at a desktop PC riding on a vessel, started and stopped together on a GPS pulse over RS485. With McKay Roach.</p>
+        <p class="links"><a href="https://github.com/ticohannan/shipboard-compute-vibration">Source</a></p>
+      </article>
+
+      <article class="mini">
+        <a class="pic" href="https://github.com/ticohannan/open-wiring-model"><img src="assets/wiring-model.png" alt="Generated system drawing and RS485 link drawing with its calculated checks" loading="lazy"></a>
+        <p class="kind">Tools</p>
+        <h4><a href="https://github.com/ticohannan/open-wiring-model">Open Wiring Model</a></h4>
+        <p>One JSON file per system becomes board and link drawings, hand-formula checks over each unknown's range, ngspice decks and a report of what is documented, measured, calculated or assumed.</p>
+        <p class="links"><a href="https://github.com/ticohannan/open-wiring-model">Source</a></p>
+      </article>
+
+      <article class="mini">
+        <a class="pic" href="https://github.com/ticohannan/camera-color-picker"><img src="assets/color-picker.jpg" alt="Test pattern with a cluster crosshair on the red patch, and the color wheel showing its samples" loading="lazy"></a>
+        <p class="kind">Tools · vision</p>
+        <h4><a href="https://github.com/ticohannan/camera-color-picker">Camera Color Picker</a></h4>
+        <p>A one-cell Jupyter tool for testing USB cameras: measured frame rates, a draggable crosshair, cluster color statistics with circular hue, ready-to-paste OpenCV ranges, and focal length from two points.</p>
+        <p class="links"><a href="https://github.com/ticohannan/camera-color-picker">Source</a></p>
+      </article>
+
+      <article class="mini">
+        <a class="pic" href="https://github.com/ticohannan/vosk-voice-command-tester"><img src="assets/voice-commands.png" alt="Illustration of a microphone level trace with one accepted and two rejected commands, and the acceptance steps" loading="lazy"></a>
+        <p class="kind">Tools · speech</p>
+        <h4><a href="https://github.com/ticohannan/vosk-voice-command-tester">Voice Command Tester</a></h4>
+        <p>A notebook for offline recognition of short game commands in English, Spanish and Russian, with silence gates, confidence thresholds and a second-pass check to reject background speech.</p>
+        <p class="links"><a href="https://github.com/ticohannan/vosk-voice-command-tester">Source</a></p>
       </article>
 
     </div>
