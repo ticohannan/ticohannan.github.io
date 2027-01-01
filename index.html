@@ -106,6 +106,11 @@ h2 { font: 700 1.8rem/1.15 var(--display); margin: 0 0 20px; letter-spacing: -0.
 .fact { font: 400 0.82rem var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
 .fact b { color: var(--ink); font-weight: 500; }
 .entry .actions { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.92rem; font-weight: 500; }
+.entry.featured { grid-template-columns: 1fr; border: 2px solid var(--accent); padding: 24px; }
+.entry.featured figure { aspect-ratio: auto; background: #fff; }
+.entry.featured figure img { height: auto; object-fit: contain; }
+.entry.featured h3 { font-size: 1.6rem; }
+.entry.featured .actions a:first-child { background: var(--accent); color: #fff; padding: 8px 16px; border-radius: 4px; text-decoration: none; }
 
 /* ---------- more projects ---------- */
 .subhead { font: 700 1.25rem/1.2 var(--display); margin: 40px 0 16px; }
@@ -196,6 +201,29 @@ footer { margin: 64px 0 40px; padding-top: 18px; border-top: 1px solid var(--rul
     <p class="eyebrow">Open-source work</p>
     <h2 id="projects-h">Projects</h2>
     <div class="projects">
+
+      <article class="entry featured">
+        <figure>
+          <a href="https://ticohannan.github.io/open-house-water-temperature/"><img src="assets/house-water-system.png" alt="Section from the street main through the meter and the shallow service line to the pipes under a house on piers" width="1584" height="1099"></a>
+        </figure>
+        <div>
+          <p class="eyebrow">Featured study</p>
+          <h3><a href="https://ticohannan.github.io/open-house-water-temperature/">House Water Temperature Through the Year</a></h3>
+          <p class="meta">Python · numpy · CalculiX · OpenFOAM · SOLIDWORKS Simulation</p>
+          <p>How cold and how warm is the cold water at a house tap in every month, and how large a heater does a shower then need? Nothing was measured at the house. The study follows the water from the street main to the tap for a sample house on piers in Houston, gives every unknown a range, and shows what eleven years of public weather records, soil borings and plain heat-transfer mathematics allow to be said. Each step comes with its governing equations, the table behind every figure and a second, independent check.</p>
+          <div class="facts">
+            <span class="fact"><b>11</b> years of hourly weather</span>
+            <span class="fact"><b>72</b> combinations of the unknowns under the house</span>
+            <span class="fact"><b>15 kW</b> holds a 105 °F (40.6 °C) shower</span>
+            <span class="fact">SI and US units throughout</span>
+          </div>
+          <div class="actions">
+            <a href="https://ticohannan.github.io/open-house-water-temperature/">Read the study →</a>
+            <a href="https://ticohannan.github.io/open-house-water-temperature/house-1/">House configuration 1</a>
+            <a href="https://github.com/ticohannan/open-house-water-temperature">Source and data on GitHub</a>
+          </div>
+        </div>
+      </article>
 
       <article class="entry">
         <figure>
